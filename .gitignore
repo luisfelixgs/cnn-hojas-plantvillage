@@ -18,3 +18,5 @@ Thumbs.db
 # Configuración local de Claude
 .claude/
 .impeccable/
+
+.vercel

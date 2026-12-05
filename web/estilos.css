@@ -235,8 +235,8 @@ figcaption { font-size: .84rem; color: var(--tinta-2); margin-top: 6px; }
 .equipo dd { color: var(--tinta); font-size: 1.05rem; }
 
 .proceso { counter-reset: paso; list-style: none; padding: 0; margin: 8px 0 18px; max-width: 80ch; }
-.proceso li { counter-increment: paso; display: grid; grid-template-columns: 2.4rem 1fr; padding: 10px 0; border-bottom: 1px solid var(--filete); color: var(--tinta-2); }
-.proceso li::before { content: counter(paso); font: 600 .9rem/1.6 var(--cifra); color: var(--verde); }
+.proceso li { counter-increment: paso; position: relative; padding: 10px 0 10px 2.4rem; border-bottom: 1px solid var(--filete); color: var(--tinta-2); }
+.proceso li::before { content: counter(paso); position: absolute; left: 0; top: 10px; font: 600 .9rem/1.6 var(--cifra); color: var(--verde); }
 .proceso li b { color: var(--tinta); }
 
 .pie { padding-block: 18px 34px; border-top: 3px solid var(--verde); font-size: .82rem; color: var(--tinta-2); }

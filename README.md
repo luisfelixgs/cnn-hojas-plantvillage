@@ -295,7 +295,7 @@ o académicos es **gratis** y no necesita configurar servidores.
 - Nuestra página es **estática**: no tiene base de datos ni servidor propio. La red se ejecuta **en el
   navegador** del visitante con TensorFlow.js, así que las fotos no se suben a ningún lado.
 - Vercel publica justamente ese tipo de páginas, con HTTPS y en pocos segundos.
-- Se conecta con GitHub: cada vez que se sube un cambio al repositorio, la página se actualiza sola.
+- Se puede conectar con GitHub para que cada cambio subido al repositorio actualice la página solo (opcional; nosotros publicamos con la línea de comandos).
 
 Cómo se publicó:
 

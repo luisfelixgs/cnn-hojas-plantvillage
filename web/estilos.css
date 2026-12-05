@@ -258,3 +258,15 @@ figcaption { font-size: .84rem; color: var(--tinta-2); margin-top: 6px; }
 .marca-texto { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; background: var(--oxido); color: #fff; font: 700 .7rem/1 var(--cifra); vertical-align: 1px; }
 .aviso { margin: -8px 0 18px; padding: 8px 10px; font-size: .9rem; border-left: 3px solid var(--verde); background: var(--verde-claro); color: var(--tinta); }
 .aviso[data-tipo="falla"] { border-left-color: var(--oxido); background: #f8ece8; }
+
+/* ---------- Autores y repositorio en la cabecera ---------- */
+.cabecera__autores { margin-top: 12px; display: grid; gap: 4px; font-size: .86rem; color: #e4efe6; }
+.cabecera__autores p { margin: 0; }
+.cabecera__autores span {
+   display: inline-block; min-width: 6.4rem; margin-right: 6px;
+   font: 600 .7rem/1 var(--cabeza); font-stretch: 80%; text-transform: uppercase; letter-spacing: .08em; color: #a9cdb3;
+}
+.cabecera__autores a { color: #fff; text-decoration-color: var(--ocre); }
+.cabecera__autores a:hover { text-decoration-thickness: 2px; }
+.pie p { margin: 0 0 4px; }
+@media (max-width: 560px) { .cabecera__autores span { display: block; margin-bottom: 2px; } }

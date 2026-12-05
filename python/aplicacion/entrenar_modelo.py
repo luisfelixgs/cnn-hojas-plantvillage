@@ -1,4 +1,3 @@
-# CAPA DE APLICACIÓN (caso de uso 2): entrenar y evaluar la CNN final.
 import json
 import os
 import numpy as np
@@ -9,8 +8,8 @@ from dominio.metricas import matriz_confusion, reporte
 class EntrenarModelo:
     def __init__(self, almacen, crear_clasificador, transformar_prueba, graficos, carpeta_resultados):
         self.almacen = almacen
-        self.crear_clasificador = crear_clasificador   # función que devuelve un Clasificador nuevo
-        self.transformar_prueba = transformar_prueba   # gira y mueve las hojas de prueba
+        self.crear_clasificador = crear_clasificador
+        self.transformar_prueba = transformar_prueba
         self.graficos = graficos
         self.carpeta = carpeta_resultados
 
@@ -23,7 +22,6 @@ class EntrenarModelo:
         historial = red.entrenar(d, epocas, con_aumento=True, parar_temprano=True)
         print("Modelo entrenado.")
 
-        # Evaluación con datos que la red nunca vio (normales y girados/movidos)
         perdida, exactitud = red.evaluar(d.X_pru, d.Y_pru)
         perdida_mov, exactitud_mov = red.evaluar(self.transformar_prueba(d.X_pru), d.Y_pru)
         print(f"Prueba:               pérdida {perdida:.4f}  exactitud {exactitud:.4f}")

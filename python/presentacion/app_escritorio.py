@@ -1,6 +1,4 @@
-# Aplicación de escritorio (tkinter), al estilo de digitos.py del profesor:
-# se elige la foto de una hoja de tomate y la red dice si está sana o qué enfermedad tiene.
-import _rutas  # noqa: F401
+import _rutas
 import os
 import sys
 import tkinter as tk

@@ -1,5 +1,3 @@
-"""Genera las imágenes de código y de terminal del informe (estilo editor oscuro, como VS Code).
-Uso: python imagenes_codigo.py"""
 import os
 from PIL import Image, ImageDraw, ImageFont
 from pygments import highlight
@@ -19,7 +17,6 @@ def tramo(ruta, desde=1, hasta=None):
 
 
 def con_barra(png, titulo):
-    """Agrega una barra de título como la pestaña de un editor."""
     im = Image.open(png).convert("RGB")
     alto = 34
     lienzo = Image.new("RGB", (im.width, im.height + alto), BARRA)
@@ -62,22 +59,19 @@ def log(archivo, desde=1, hasta=None):
     return tramo(os.path.join("resultados", archivo), desde, hasta)[0]
 
 
-# ---------------- código Python ----------------
-codigo("cod_01_crear_cnn", "python/infraestructura/redes_keras.py", 16, 54)
-codigo("cod_02_clasificador_keras", "python/infraestructura/redes_keras.py", 56, 107)
+codigo("cod_01_crear_cnn", "python/infraestructura/redes_keras.py", 14, 48)
+codigo("cod_02_clasificador_keras", "python/infraestructura/redes_keras.py", 50, 99)
 codigo("cod_03_almacen_npz", "python/infraestructura/almacen_npz.py")
 codigo("cod_04_entrenar_caso", "python/aplicacion/entrenar_modelo.py")
 codigo("cod_05_presentacion_02", "python/presentacion/02_entrenar.py")
-codigo("cod_06_conjeturas", "python/aplicacion/probar_conjeturas.py", 21, 61)
+codigo("cod_06_conjeturas", "python/aplicacion/probar_conjeturas.py", 16, 56)
 codigo("cod_07_exportador", "python/infraestructura/exportador_tfjs.py")
 codigo("cod_08_puertos", "python/dominio/puertos.py")
-# ---------------- código JavaScript ----------------
 codigo("cod_09_main_js", "web/src/main.js")
 codigo("cod_10_clasificador_tfjs", "web/src/infraestructura/clasificadorTfjs.js")
 codigo("cod_11_reducir_pil", "web/src/infraestructura/reducirComoPIL.js")
 codigo("cod_12_casos_js", "web/src/aplicacion/casosDeUso.js")
 
-# ---------------- salidas de la terminal ----------------
 terminal("ter_01_preparar", "python 01_preparar_datos.py", log("log_01_preparar_datos.txt"))
 entreno = log("log_02_entrenar.txt").splitlines()
 terminal("ter_02a_resumen", "python 02_entrenar.py  (resumen de la red)", "\n".join(entreno[:31]))
@@ -88,7 +82,6 @@ terminal("ter_03_conjeturas", "python 03_conjeturas.py",
          "\n".join(l for l in log("log_03_conjeturas.txt").splitlines() if l.startswith("[C")))
 terminal("ter_05_exportar", "python 05_exportar_web.py", log("log_05_exportar.txt"))
 
-# ---------------- descarga del dataset (comandos que ejecutamos) ----------------
 terminal("ter_00_descarga", "Git Bash  ~/Datasets", """$ git clone --filter=blob:none --no-checkout --depth 1 https://github.com/spMohanty/PlantVillage-Dataset.git
 $ cd PlantVillage-Dataset
 $ git sparse-checkout init --no-cone
@@ -108,7 +101,6 @@ $ du -sh raw/color
 
 
 def arbol(carpeta, prefijo=""):
-    """Árbol de carpetas como el comando tree (sin __pycache__)."""
     ruta = os.path.join(RAIZ, carpeta)
     hijos = sorted(h for h in os.listdir(ruta) if h not in ("__pycache__", "__init__.py"))
     lineas = []
@@ -127,7 +119,6 @@ filas = [izq[i].ljust(ancho) + (der[i] if i < len(der) else "") if i < len(izq) 
          for i in range(max(len(izq), len(der)))]
 terminal("ter_04_arbol", "Estructura del código (arquitectura limpia)", "\n".join(filas))
 
-# ---------------- publicación ----------------
 terminal("ter_06_publicar", "Publicación en GitHub y Vercel", """$ git init -b main
 $ git add -A
 $ git commit -m "Trabajo final IIA: CNN en Keras con PlantVillage y prueba de las conjeturas de la PC3"

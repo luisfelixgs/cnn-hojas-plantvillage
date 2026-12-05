@@ -1,12 +1,7 @@
-# CAPA DE DOMINIO: "puertos" (contratos). Dicen QUÉ se necesita, no CÓMO se hace.
-# La capa de infraestructura los implementa con PIL, NumPy, Keras, Matplotlib, etc.
-# Así los casos de uso no dependen de ninguna librería concreta.
 from abc import ABC, abstractmethod
 
 
 class FuenteImagenes(ABC):
-    """De dónde salen las fotos (en nuestro caso, las carpetas de PlantVillage)."""
-
     @abstractmethod
     def listar(self, carpeta): ...
 
@@ -15,8 +10,6 @@ class FuenteImagenes(ABC):
 
 
 class AlmacenDatos(ABC):
-    """Dónde se guardan las imágenes ya reducidas y cómo se reparten."""
-
     @abstractmethod
     def guardar(self, X, y, indice): ...
 
@@ -28,8 +21,6 @@ class AlmacenDatos(ABC):
 
 
 class Clasificador(ABC):
-    """La red neuronal, vista desde afuera."""
-
     @abstractmethod
     def entrenar(self, division, epocas, con_aumento, parar_temprano): ...
 
@@ -50,7 +41,5 @@ class Clasificador(ABC):
 
 
 class Exportador(ABC):
-    """Lleva el modelo entrenado a otro formato (TensorFlow.js para la web)."""
-
     @abstractmethod
     def exportar(self, ruta_modelo, carpeta_salida, clases, metricas): ...

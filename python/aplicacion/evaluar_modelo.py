@@ -1,4 +1,3 @@
-# CAPA DE APLICACIÓN (caso de uso 2b): evaluar un modelo ya entrenado, sin volver a entrenarlo.
 import os
 import numpy as np
 from dominio.metricas import matriz_confusion, reporte

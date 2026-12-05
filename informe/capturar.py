@@ -1,5 +1,3 @@
-"""Toma capturas de páginas web con Chrome sin ventana (headless) para el informe.
-Uso: python capturar.py nombre.png URL [ancho alto]"""
 import os
 import subprocess
 import sys

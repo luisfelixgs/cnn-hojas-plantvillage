@@ -533,7 +533,7 @@ Para cada conjetura entrenamos redes que solo se diferencian en lo que la conjet
 ![](img/cod_06_conjeturas.png){width=100%}
 
 ::: {custom-style="Nota"}
-*Nota.* Archivo `python/aplicacion/probar_conjeturas.py`. Las líneas 26 a 28 miden las ReLU en cero y los filtros muertos con las activaciones de `conv1`.
+*Nota.* Archivo `python/aplicacion/probar_conjeturas.py`. Las líneas 21 a 23 miden las ReLU en cero y los filtros muertos con las activaciones de `conv1`.
 :::
 
 ```{=openxml}

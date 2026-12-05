@@ -1,5 +1,3 @@
-# Permite ejecutar los scripts de esta carpeta con "python 01_preparar_datos.py"
-# (agrega la carpeta python/ al camino de búsqueda de módulos).
 import os
 import sys
 

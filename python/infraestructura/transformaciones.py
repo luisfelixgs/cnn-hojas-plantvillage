@@ -1,11 +1,8 @@
-# CAPA DE INFRAESTRUCTURA: transformaciones de imágenes con PIL.
 import numpy as np
 from PIL import Image
 
 
 def desplazar(X, semilla=7, max_ang=35, max_mov=0.18):
-    """Copia de X con cada hoja girada (hasta ±35°) y movida (hasta 18 %) al azar.
-    Sirve para medir si la red reconoce la FORMA de la mancha o solo su POSICIÓN."""
     rng = np.random.default_rng(semilla)
     salida = np.empty_like(X)
     t = X.shape[1]

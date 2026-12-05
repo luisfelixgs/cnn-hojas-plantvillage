@@ -1,4 +1,3 @@
-// CAPA DE INFRAESTRUCTURA (JavaScript): lee los archivos que dejó Python en web/.
 async function leerJson(ruta) {
    try { const r = await fetch(ruta); return r.ok ? await r.json() : null; } catch { return null; }
 }

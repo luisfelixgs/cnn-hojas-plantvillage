@@ -1,4 +1,3 @@
-# CAPA DE INFRAESTRUCTURA: todos los gráficos con Matplotlib (se guardan como PNG).
 import os
 import numpy as np
 import matplotlib
@@ -7,7 +6,6 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 from dominio.hoja import CLASES
 
-# Paleta del boletín técnico (la misma de la página web)
 VERDE, OCRE, OXIDO, TINTA, FILETE = "#14532d", "#c8a215", "#9b3b22", "#3d443f", "#d5dad3"
 plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": TINTA,
@@ -28,7 +26,6 @@ class Graficos:
         plt.close()
 
     def ejemplos(self, X, y, semilla=42):
-        """25 hojas al azar con su clase (igual que el profesor con MNIST)."""
         idx = np.random.default_rng(semilla).choice(len(X), 25, replace=False)
         plt.figure(figsize=(10, 10))
         for k, i in enumerate(idx):
@@ -82,7 +79,7 @@ class Graficos:
         self._guardar(archivo, 110)
 
     def filtros(self, K, archivo):
-        K = (K - K.min()) / (K.max() - K.min())         # (3, 3, 3, 16) normalizado para verlo como color
+        K = (K - K.min()) / (K.max() - K.min())
         plt.figure(figsize=(8, 2.4))
         for k in range(K.shape[-1]):
             plt.subplot(2, 8, k + 1); plt.imshow(K[:, :, :, k], interpolation="nearest"); plt.axis("off")

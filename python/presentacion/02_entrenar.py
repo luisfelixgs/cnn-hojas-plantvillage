@@ -1,5 +1,4 @@
-# PASO 2: Entrenar la CNN final con Keras (con aumento de datos y EarlyStopping).
-import _rutas  # noqa: F401
+import _rutas
 import os
 import config
 from infraestructura.almacen_npz import AlmacenNpz

@@ -1,5 +1,3 @@
-# CAPA DE APLICACIÓN (caso de uso 4): ¿qué aprendió la red?
-# Mapas de características de conv1 y conv2 para una hoja sana y una enferma, y los filtros de conv1.
 import numpy as np
 from dominio.hoja import Diagnostico
 
@@ -13,7 +11,7 @@ class AnalizarFiltros:
     def ejecutar(self):
         d = self.almacen.cargar_division()
         ejemplos = {"sana": d.X_pru[np.where(d.y_pru == 0)[0][0]],
-                    "enferma": d.X_pru[np.where(d.y_pru == 4)[0][0]]}   # septoriosis: manchas pequeñas, como la PC3
+                    "enferma": d.X_pru[np.where(d.y_pru == 4)[0][0]]}
         for capa in ("conv1", "conv2"):
             for nombre, img in ejemplos.items():
                 A = self.red.activaciones(capa, img[None])[0]

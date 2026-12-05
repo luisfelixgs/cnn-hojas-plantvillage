@@ -1,4 +1,3 @@
-# CAPA DE INFRAESTRUCTURA: lectura de las fotos de PlantVillage con PIL.
 import os
 import numpy as np
 from PIL import Image
@@ -20,4 +19,4 @@ class FuentePlantVillage(FuenteImagenes):
         img = Image.open(os.path.join(self.ruta, archivo)).convert("RGB")
         if tam:
             img = img.resize((tam, tam), Image.BILINEAR)
-        return np.array(img)          # (alto, ancho, 3) con valores 0..255
+        return np.array(img)

@@ -1,5 +1,4 @@
-# PASO 2b (opcional): evaluar el modelo guardado con los datos de prueba, sin reentrenar.
-import _rutas  # noqa: F401
+import _rutas
 import os
 import config
 from infraestructura.almacen_npz import AlmacenNpz

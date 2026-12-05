@@ -1,9 +1,3 @@
-"""Genera el informe en Word (TF_CNN_Hojas_PlantVillage.docx) a partir de informe.md.
-
-Usa la misma carátula y el mismo formato APA de la Práctica Calificada 3.
-Uso: python construir.py        Requiere: pandoc, python-docx y Microsoft Word (para el índice).
-Antes: python imagenes_codigo.py (imágenes de código) y las capturas de img/.
-"""
 import os
 import subprocess
 import sys
@@ -17,7 +11,7 @@ PANDOC = r"C:\Users\Luis\tfenv\Lib\site-packages\pypandoc\files\pandoc.exe"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 os.chdir(AQUI)
 SALIDA = os.path.join(AQUI, "TF_CNN_Hojas_PlantVillage.docx")
-CONTROL = sys.argv[1] if len(sys.argv) > 1 else ""      # PDF de control opcional
+CONTROL = sys.argv[1] if len(sys.argv) > 1 else ""
 
 TITULO = ("RED NEURONAL CONVOLUCIONAL EN KERAS PARA EL DIAGNÓSTICO DE ENFERMEDADES EN HOJAS DE TOMATE "
           "CON PLANTVILLAGE: PRUEBA DE LAS CONJETURAS DE LA PRÁCTICA CALIFICADA 3")
@@ -35,7 +29,6 @@ CARATULA = ([("UNIVERSIDAD NACIONAL DE PIURA", 18, True, False),
             + [(n, 12, False, False) for n in INTEGRANTES]
             + [("", 12, False, False), ("Piura, Perú", 12, True, False), ("2026", 12, True, False)])
 
-# ------------------------------------------------------------------ pandoc: markdown -> docx
 subprocess.run([PANDOC, "informe.md", "-f", "markdown", "-o", "_crudo.docx", "--reference-doc=_ref.docx",
                 "--syntax-highlighting=none", "--resource-path=.;.."], check=True)
 d = docx.Document("_crudo.docx")
@@ -100,7 +93,6 @@ for nombre in nombres:
     elif nombre == "Hyperlink":
         fuente(st[nombre], color=False)
 
-# Párrafos con imagen o ecuación: centrados, sin sangría, interlineado sencillo.
 for p in d.paragraphs:
     xml = p._p.xml
     if "<m:oMathPara" in xml or "<w:drawing" in xml:
@@ -114,7 +106,6 @@ for p in d.paragraphs:
             pf.keep_with_next = True
 
 
-# Tablas en formato APA: solo líneas horizontales (arriba, bajo el encabezado y al final).
 def bordes(pr, etiqueta, lados):
     caja = OxmlElement("w:tblBorders" if etiqueta == "w:tblPr" else "w:tcBorders")
     for lado in ("top", "left", "bottom", "right", "insideH", "insideV"):
@@ -150,7 +141,6 @@ for t in d.tables:
                     if i == 0:
                         r.bold = True
 
-# Página A4, márgenes APA y número de página arriba a la derecha.
 for s in d.sections:
     s.page_width, s.page_height = Cm(21), Cm(29.7)
     s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(2.54)
@@ -174,7 +164,6 @@ campo(d.sections[0].header.paragraphs[0], " PAGE ", "1")
 for r in d.sections[0].header.paragraphs[0].runs:
     r.font.name, r.font.size = TNR, Pt(12)
 
-# Carátula e índice al inicio.
 primero = d.paragraphs[0]
 
 
@@ -206,6 +195,5 @@ d.core_properties.title = "CNN en Keras para hojas de tomate (PlantVillage) - Tr
 d.core_properties.author = "; ".join(INTEGRANTES)
 d.save(SALIDA)
 os.remove("_crudo.docx")
-# Word actualiza el índice (números de página) y, si se pide, exporta un PDF de control.
 subprocess.run(["pwsh", "-NoProfile", "-File", "word.ps1", SALIDA, CONTROL], check=True)
 print("OK", SALIDA)

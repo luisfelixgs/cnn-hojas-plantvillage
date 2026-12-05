@@ -1,12 +1,6 @@
-// CAPA DE INFRAESTRUCTURA (JavaScript): reducir una imagen EXACTAMENTE como lo hace Python.
-// En Python usamos PIL: img.resize((96, 96), Image.BILINEAR). Al reducir, PIL aplica un filtro
-// triangular cuyo ancho crece con la escala (antialiasing). tf.image.resizeBilinear no lo hace,
-// y por eso las predicciones de la web no coincidían con las de Python. Aquí se replica PIL:
-// primero se reduce a lo ancho, luego a lo alto, redondeando a enteros 0..255 en cada pasada.
-
 function pesos(tamEntrada, tamSalida) {
    const escala = tamEntrada / tamSalida;
-   const soporte = escala > 1 ? escala : 1;         // ancho del filtro triangular
+   const soporte = escala > 1 ? escala : 1;
    const filas = [];
    for (let x = 0; x < tamSalida; x++) {
       const centro = (x + 0.5) * escala;
@@ -27,7 +21,6 @@ function pesos(tamEntrada, tamSalida) {
 
 const recortar = (v) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
 
-// imagen: <img> o <canvas>. Devuelve Float32Array (tam*tam*3) con valores 0..255.
 export function reducirComoPIL(imagen, tam = 96) {
    const W = imagen.naturalWidth || imagen.width;
    const H = imagen.naturalHeight || imagen.height;
@@ -35,9 +28,8 @@ export function reducirComoPIL(imagen, tam = 96) {
    lienzo.width = W; lienzo.height = H;
    const ctx = lienzo.getContext("2d");
    ctx.drawImage(imagen, 0, 0);
-   const src = ctx.getImageData(0, 0, W, H).data;     // RGBA
+   const src = ctx.getImageData(0, 0, W, H).data;
 
-   // 1) Horizontal: W -> tam
    const ph = pesos(W, tam);
    const temp = new Uint8ClampedArray(tam * H * 3);
    for (let y = 0; y < H; y++) {
@@ -52,7 +44,6 @@ export function reducirComoPIL(imagen, tam = 96) {
          temp[d] = recortar(r); temp[d + 1] = recortar(g); temp[d + 2] = recortar(b);
       }
    }
-   // 2) Vertical: H -> tam
    const pv = pesos(H, tam);
    const salida = new Float32Array(tam * tam * 3);
    for (let y = 0; y < tam; y++) {

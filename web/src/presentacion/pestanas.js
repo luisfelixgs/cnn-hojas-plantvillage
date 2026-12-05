@@ -1,4 +1,3 @@
-// CAPA DE PRESENTACIÓN (JavaScript): fichas con pestaña accesibles (patrón WAI-ARIA "tabs").
 export function activarPestanas(lista) {
    const pestanas = [...lista.querySelectorAll('[role="tab"]')];
 
@@ -24,7 +23,6 @@ export function activarPestanas(lista) {
       });
    });
 
-   // Abrir directamente una ficha con un enlace tipo #f-conjeturas
    const inicial = pestanas.find((p) => "#" + p.getAttribute("aria-controls") === location.hash);
    if (inicial) elegir(inicial, false);
 }

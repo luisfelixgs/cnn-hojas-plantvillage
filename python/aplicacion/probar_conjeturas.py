@@ -1,8 +1,3 @@
-# CAPA DE APLICACIÓN (caso de uso 3): poner a prueba las 4 conjeturas de la PC3.
-#   C1: con aumento de datos la red aprende la FORMA y no la POSICIÓN.
-#   C2: un solo filtro 2x2 no alcanza; más filtros o un filtro 3x3 sí distinguen.
-#   C3: un pooling global hace que la posición importe menos.
-#   C4: un sesgo muy negativo en la convolución "mata" las ReLU y la red no aprende.
 import os
 import time
 from dataclasses import asdict
@@ -13,7 +8,7 @@ from dominio.hoja import ResultadoExperimento
 class ProbarConjeturas:
     def __init__(self, almacen, redes, transformar_prueba, graficos, carpeta_resultados):
         self.almacen = almacen
-        self.redes = redes                       # objeto con .cnn() y .mini(filtros, k, pooling, sesgo)
+        self.redes = redes
         self.transformar_prueba = transformar_prueba
         self.graficos = graficos
         self.carpeta = carpeta_resultados
@@ -23,7 +18,7 @@ class ProbarConjeturas:
         h = red.entrenar(d, epocas, con_aumento=con_aumento)
         _, acc = red.evaluar(d.X_pru, d.Y_pru)
         _, acc_mov = red.evaluar(X_mov, d.Y_pru)
-        A = red.activaciones("conv1", d.X_pru)                       # (M, alto, ancho, filtros)
+        A = red.activaciones("conv1", d.X_pru)
         ceros = float((A <= 0).mean() * 100)
         muertos = float(((A.reshape(-1, A.shape[-1]) > 0).sum(axis=0) == 0).mean() * 100)
         r = ResultadoExperimento(conjetura, nombre, red.numero_parametros(),
@@ -35,7 +30,7 @@ class ProbarConjeturas:
 
     def ejecutar(self, cuales, epocas_mini, epocas_cnn):
         d = self.almacen.cargar_division()
-        X_mov = self.transformar_prueba(d.X_pru)   # las mismas hojas de prueba, giradas y movidas
+        X_mov = self.transformar_prueba(d.X_pru)
         res = []
         if "C1" in cuales:
             res.append(self._medir("C1", "CNN sin aumento de datos", self.redes.cnn(), d, X_mov, epocas_cnn, False))
@@ -53,7 +48,7 @@ class ProbarConjeturas:
 
         R = pd.DataFrame([asdict(r) for r in res]).drop(columns="extra")
         archivo = os.path.join(self.carpeta, "conjeturas.csv")
-        if os.path.exists(archivo):                 # si se corrió solo una parte, se reemplaza esa parte
+        if os.path.exists(archivo):
             previo = pd.read_csv(archivo)
             R = pd.concat([previo[~previo["conjetura"].isin(cuales)], R]).sort_values("conjetura", kind="stable")
         R.to_csv(archivo, index=False, float_format="%.4f")
@@ -61,7 +56,6 @@ class ProbarConjeturas:
         return R
 
     def redibujar(self):
-        """Vuelve a dibujar los gráficos desde conjeturas.csv, sin repetir los experimentos."""
         R = pd.read_csv(os.path.join(self.carpeta, "conjeturas.csv"))
         self._graficar(R)
         return R

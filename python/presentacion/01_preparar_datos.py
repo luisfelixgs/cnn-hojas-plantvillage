@@ -1,6 +1,4 @@
-# PASO 1: Preparar los datos (3000 fotos de 96x96 de PlantVillage).
-# Uso: python 01_preparar_datos.py [ruta a PlantVillage-Dataset/raw/color]
-import _rutas  # noqa: F401
+import _rutas
 import sys
 import config
 from infraestructura.plantvillage import FuentePlantVillage

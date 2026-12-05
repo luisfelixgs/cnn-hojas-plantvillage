@@ -1,5 +1,4 @@
-# PASO 5: Exportar el modelo a TensorFlow.js para la página web (como "digitosweb" del profesor).
-import _rutas  # noqa: F401
+import _rutas
 import json
 import os
 import config

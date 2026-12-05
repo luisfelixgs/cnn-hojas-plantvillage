@@ -1,4 +1,3 @@
-// CAPA DE PRESENTACIÓN (JavaScript): todo lo que toca el HTML (DOM). No conoce TensorFlow.js.
 import { activarPestanas } from "./pestanas.js";
 import { TEXTO_VEREDICTO } from "../dominio/conjeturas.js";
 
@@ -35,7 +34,7 @@ export function crearVista(casos) {
          const ctx = c.getContext("2d");
          const img = ctx.createImageData(m.ancho, m.alto);
          for (let i = 0; i < m.datos.length; i++) {
-            const v = m.datos[i];          // 0 = blanco papel, 1 = verde clorofila oscuro
+            const v = m.datos[i];
             img.data[4 * i] = 255 - 235 * v;
             img.data[4 * i + 1] = 255 - 172 * v;
             img.data[4 * i + 2] = 255 - 210 * v;
@@ -64,14 +63,12 @@ export function crearVista(casos) {
          : `La clase más probable solo llega a <b>${pct(d.confianza)}</b>: revise la tabla, la red duda entre varias.`;
       tabla(d.clases, d.probabilidades, d.indice);
       mapas(casos.verMapasConv1(img));
-      // En celular el resultado puede quedar fuera de la pantalla: lo traemos a la vista
       const caja = $("resultado").getBoundingClientRect();
       if (matchMedia("(max-width: 860px)").matches && (caja.top < 0 || caja.top > innerHeight * 0.6)) {
          $("resultado").scrollIntoView({ block: "start" });
       }
    }
 
-   // Clase real de la muestra elegida (null si el usuario subió su propia foto)
    function avisar(ej, codigo) {
       const a = $("aviso");
       if (!ej) { a.hidden = true; return; }
@@ -118,7 +115,6 @@ export function crearVista(casos) {
             `Acierta ${lista.length - fallas.length} de ${lista.length}; ` +
             (m ? `en las 450 fotos de prueba acierta el ${pct(m.exactitud_prueba)}.` : "");
       }
-      // Enlace directo a una muestra, p. ej. ?muestra=7 (útil para exponer en clase)
       const n = Number(new URLSearchParams(location.search).get("muestra"));
       const boton = $("galeria").children[n - 1];
       if (boton) boton.click();

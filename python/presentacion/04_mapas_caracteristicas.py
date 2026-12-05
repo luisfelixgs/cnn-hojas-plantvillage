@@ -1,5 +1,4 @@
-# PASO 4: ¿Qué aprendió la red? Mapas de características y filtros (diapositivas IIA04).
-import _rutas  # noqa: F401
+import _rutas
 import os
 import config
 from infraestructura.almacen_npz import AlmacenNpz

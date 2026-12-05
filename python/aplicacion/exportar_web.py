@@ -1,6 +1,3 @@
-# CAPA DE APLICACIÓN (caso de uso 5): preparar lo que la web necesita (el "contrato").
-# Python entrega a JavaScript: model.json + group1-shard1of1.bin + clases.json + metricas.json
-# y algunas fotos de ejemplo que NO se usaron para entrenar.
 import json
 import os
 import shutil
@@ -36,8 +33,6 @@ class ExportarWeb:
         return manifiesto, tam_bytes, len(lista)
 
     def anotar_predicciones(self, carpeta_ejemplos, diagnosticar, tam):
-        """Anota en lista.json la respuesta de la red para cada foto de ejemplo, para que la web
-        avise cuáles acierta y cuáles no (se reduce igual que al entrenar: BILINEAR)."""
         archivo = os.path.join(carpeta_ejemplos, "lista.json")
         with open(archivo, encoding="utf-8") as f:
             lista = json.load(f)
@@ -50,7 +45,6 @@ class ExportarWeb:
         return lista
 
     def publicar_resultados(self, carpeta_resultados, carpeta_figuras):
-        """Copia a la web las figuras y la tabla de conjeturas que produjo Python (pasos 2, 3 y 4)."""
         os.makedirs(carpeta_figuras, exist_ok=True)
         figuras = ["curvas_aprendizaje.png", "matriz_confusion.png", "conjetura1.png", "conjetura2.png",
                    "conjetura3.png", "conjetura4.png", "filtros_conv1.png", "ejemplos_dataset.png"]

@@ -1,5 +1,3 @@
-// CAPA DE DOMINIO (JavaScript): las cuatro conjeturas de la PC3 y lo que concluimos
-// al revisar los resultados de python/presentacion/03_conjeturas.py (resultados/conjeturas.csv).
 export const CONJETURAS = [
    {
       id: "C1",

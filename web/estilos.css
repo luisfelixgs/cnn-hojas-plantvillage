@@ -244,3 +244,17 @@ figcaption { font-size: .84rem; color: var(--tinta-2); margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) {
    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Muestras con las que la red se equivoca (errores reales, a propósito) ---------- */
+.galeria button { position: relative; }
+.galeria .marca {
+   position: absolute; top: 6px; right: 6px; display: grid; place-items: center;
+   width: 1.35rem; height: 1.35rem; background: var(--oxido); color: #fff;
+   font: 700 .8rem/1 var(--cifra); border: 1px solid #fff;
+}
+.galeria .falla .codigo::after { content: " · falla"; color: var(--oxido); }
+.galeria .falla[aria-pressed="true"] .codigo::after { color: #ffd9cc; }
+.nota--falla { padding: 8px 10px; border-left: 3px solid var(--oxido); background: #f8ece8; color: var(--tinta); }
+.marca-texto { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; background: var(--oxido); color: #fff; font: 700 .7rem/1 var(--cifra); vertical-align: 1px; }
+.aviso { margin: -8px 0 18px; padding: 8px 10px; font-size: .9rem; border-left: 3px solid var(--verde); background: var(--verde-claro); color: var(--tinta); }
+.aviso[data-tipo="falla"] { border-left-color: var(--oxido); background: #f8ece8; }

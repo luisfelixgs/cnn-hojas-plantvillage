@@ -52,6 +52,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
          <div class="referencia">
             <h3 class="rotulo rotulo--menor">Muestras de referencia</h3>
             <p class="nota">Diez fotos de PlantVillage que <b>subimos nosotros</b> para agilizar la prueba. Ninguna se usó para entrenar la red.</p>
+            <p class="nota nota--falla" id="notaFallas" hidden></p>
             <div class="galeria" id="galeria"></div>
          </div>
 
@@ -63,6 +64,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                <p class="sello" id="sello" hidden></p>
             </div>
             <p class="confianza" id="confianza">Elija o suba una foto para ver el diagnóstico.</p>
+            <p class="aviso" id="aviso" hidden></p>
             <table class="probabilidades">
                <caption>Probabilidad de cada clase (salida softmax de la red)</caption>
                <thead><tr><th scope="col">Clase</th><th scope="col" class="num">Probabilidad</th></tr></thead>

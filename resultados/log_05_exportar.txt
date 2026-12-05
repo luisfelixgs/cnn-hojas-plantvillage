@@ -1,12 +1,13 @@
 Modelo exportado en web/modelo: 10 tensores de pesos, 2398 KB
-   conv1/bias       [16]
-   conv1/kernel     [3, 3, 3, 16]
-   conv2/bias       [32]
-   conv2/kernel     [3, 3, 16, 32]
-   conv3/bias       [64]
-   conv3/kernel     [3, 3, 32, 64]
-   densa/bias       [64]
-   densa/kernel     [9216, 64]
-   salida/bias      [5]
-   salida/kernel    [64, 5]
 10 fotos de ejemplo copiadas a web/ejemplos
+   PV-01 Sana               -> Sana               99.9%  acierta
+   PV-02 Sana               -> Sana               100.0%  acierta
+   PV-03 Mancha bacteriana  -> Sana               65.5%  FALLA
+   PV-04 Mancha bacteriana  -> Mancha bacteriana  72.4%  acierta
+   PV-05 Tizón temprano     -> Tizón temprano     97.3%  acierta
+   PV-06 Tizón temprano     -> Tizón tardío       88.1%  FALLA
+   PV-07 Tizón tardío       -> Tizón tardío       93.5%  acierta
+   PV-08 Tizón tardío       -> Tizón tardío       100.0%  acierta
+   PV-09 Septoriosis        -> Septoriosis        96.1%  acierta
+   PV-10 Septoriosis        -> Septoriosis        99.8%  acierta
+Resultados publicados en web/figuras: curvas_aprendizaje.png, matriz_confusion.png, conjetura1.png, conjetura2.png, conjetura3.png, conjetura4.png, filtros_conv1.png, ejemplos_dataset.png, conjeturas.json, reporte_clasificacion.txt

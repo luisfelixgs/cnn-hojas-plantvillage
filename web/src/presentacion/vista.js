@@ -71,8 +71,21 @@ export function crearVista(casos) {
       }
    }
 
-   function mostrar(src, boton = null) {
+   // Clase real de la muestra elegida (null si el usuario subió su propia foto)
+   function avisar(ej, codigo) {
+      const a = $("aviso");
+      if (!ej) { a.hidden = true; return; }
+      const falla = ej.prediccion_python && ej.prediccion_python !== ej.clase;
+      a.hidden = false;
+      a.dataset.tipo = falla ? "falla" : "ok";
+      a.innerHTML = falla
+         ? `<b>${codigo}: la red se equivoca con esta foto.</b> Según PlantVillage es <b>${esc(ej.clase)}</b>, pero la red responde <b>${esc(ej.prediccion_python)}</b> (en Python da lo mismo). La dejamos a propósito para mostrar un error real.`
+         : `${codigo}: según PlantVillage es <b>${esc(ej.clase)}</b>. La red acierta.`;
+   }
+
+   function mostrar(src, boton = null, ej = null) {
       document.querySelectorAll("#galeria button").forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
+      avisar(ej, boton ? boton.querySelector(".codigo").textContent : "");
       const img = $("vista");
       img.onload = () => (listo ? analizar(img) : estado("Espere: el modelo aún se está cargando…"));
       img.src = src;
@@ -82,16 +95,29 @@ export function crearVista(casos) {
 
    async function galeria() {
       const lista = await casos.listarEjemplos();
+      const fallas = [];
       lista.forEach((ej, i) => {
          const b = document.createElement("button");
          b.type = "button";
          b.setAttribute("aria-pressed", "false");
          const codigo = "PV-" + String(i + 1).padStart(2, "0");
-         b.innerHTML = `<img src="${esc(ej.archivo)}" alt="" loading="lazy"><span class="codigo">${codigo}</span><span class="clase">${esc(ej.clase)}</span>`;
-         b.setAttribute("aria-label", `Muestra ${codigo}: ${ej.clase}`);
-         b.addEventListener("click", () => mostrar(ej.archivo, b));
+         const falla = ej.prediccion_python && ej.prediccion_python !== ej.clase;
+         if (falla) { b.classList.add("falla"); fallas.push(codigo); }
+         b.innerHTML = `<img src="${esc(ej.archivo)}" alt="" loading="lazy">` +
+            (falla ? `<span class="marca" aria-hidden="true">✕</span>` : "") +
+            `<span class="codigo">${codigo}</span><span class="clase">${esc(ej.clase)}</span>`;
+         b.setAttribute("aria-label", `Muestra ${codigo}: ${ej.clase}${falla ? ". La red se equivoca con esta foto" : ""}`);
+         b.addEventListener("click", () => mostrar(ej.archivo, b, ej));
          $("galeria").appendChild(b);
       });
+      if (fallas.length) {
+         const m = await casos.leerMetricas();
+         const nota = $("notaFallas");
+         nota.hidden = false;
+         nota.innerHTML = `<span class="marca-texto" aria-hidden="true">✕</span> <b>Ojo:</b> la red se equivoca con ${fallas.join(" y ")}. ` +
+            `Acierta ${lista.length - fallas.length} de ${lista.length}; ` +
+            (m ? `en las 450 fotos de prueba acierta el ${pct(m.exactitud_prueba)}.` : "");
+      }
       // Enlace directo a una muestra, p. ej. ?muestra=7 (útil para exponer en clase)
       const n = Number(new URLSearchParams(location.search).get("muestra"));
       const boton = $("galeria").children[n - 1];

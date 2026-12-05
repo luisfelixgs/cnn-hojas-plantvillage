@@ -35,6 +35,20 @@ class ExportarWeb:
             json.dump(lista, f, ensure_ascii=False, indent=1)
         return manifiesto, tam_bytes, len(lista)
 
+    def anotar_predicciones(self, carpeta_ejemplos, diagnosticar, tam):
+        """Anota en lista.json la respuesta de la red para cada foto de ejemplo, para que la web
+        avise cuáles acierta y cuáles no (se reduce igual que al entrenar: BILINEAR)."""
+        archivo = os.path.join(carpeta_ejemplos, "lista.json")
+        with open(archivo, encoding="utf-8") as f:
+            lista = json.load(f)
+        for ej in lista:
+            img = Image.open(os.path.join(carpeta_ejemplos, os.path.basename(ej["archivo"]))).convert("RGB")
+            d = diagnosticar.ejecutar(np.array(img.resize((tam, tam), Image.BILINEAR)))
+            ej["prediccion_python"], ej["confianza_python"] = d.clase, round(d.confianza, 4)
+        with open(archivo, "w", encoding="utf-8") as f:
+            json.dump(lista, f, ensure_ascii=False, indent=1)
+        return lista
+
     def publicar_resultados(self, carpeta_resultados, carpeta_figuras):
         """Copia a la web las figuras y la tabla de conjeturas que produjo Python (pasos 2, 3 y 4)."""
         os.makedirs(carpeta_figuras, exist_ok=True)

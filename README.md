@@ -6,7 +6,7 @@ Docente: **Pedro A. Criollo Gonzales**
 Integrantes: **Gonzales Sandoval, Luis Felix · Castro Villegas, Pedro Ignacio · Huarache Arrieta, Walter Hugo**
 
 🌐 **Página en línea:** https://cnn-hojas-plantvillage.vercel.app
-📄 **Informe:** `informe/TF_CNN_Hojas_PlantVillage.docx`
+📄 **Informe:** `informe/TF_CNN_Hojas_PlantVillage.docx` (se arma con `informe/construir.py` desde `informe/informe.md`)
 
 Este trabajo es la **continuación de la Práctica Calificada 3**. En la PC3 resolvimos *a mano* el
 forward y el backpropagation de una CNN mínima (un filtro de 2×2, un max pooling y una neurona) que

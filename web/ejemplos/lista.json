@@ -1,0 +1,52 @@
+[
+ {
+  "archivo": "ejemplos/ejemplo_0_0.jpg",
+  "clase": "Sana",
+  "origen": "Tomato___healthy/a2bbffab-17fd-4608-8994-28f7a62e3a4f___RS_HL 0251.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_0_1.jpg",
+  "clase": "Sana",
+  "origen": "Tomato___healthy/7d3cd4c9-2c10-422d-a5f2-474c5569649d___RS_HL 9686.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_1_0.jpg",
+  "clase": "Mancha bacteriana",
+  "origen": "Tomato___Bacterial_spot/99044ddb-da2a-4b32-bc11-67e57cb2b807___UF.GRC_BS_Lab Leaf 0749.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_1_1.jpg",
+  "clase": "Mancha bacteriana",
+  "origen": "Tomato___Bacterial_spot/0c883752-3334-4615-841d-287d58ecf60d___GCREC_Bact.Sp 6119.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_2_0.jpg",
+  "clase": "Tizón temprano",
+  "origen": "Tomato___Early_blight/dbbc206a-90ab-4b29-abe0-5613028278be___RS_Erly.B 8409.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_2_1.jpg",
+  "clase": "Tizón temprano",
+  "origen": "Tomato___Early_blight/42ee69ea-4c2d-4e65-9c66-e3154dd08375___RS_Erly.B 8428.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_3_0.jpg",
+  "clase": "Tizón tardío",
+  "origen": "Tomato___Late_blight/f4c2eabd-d29b-44ac-bda7-46d4b07fe799___RS_Late.B 4852.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_3_1.jpg",
+  "clase": "Tizón tardío",
+  "origen": "Tomato___Late_blight/98c02c7b-95b3-4714-8837-0df2d929a39e___GHLB2 Leaf 8700.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_4_0.jpg",
+  "clase": "Septoriosis",
+  "origen": "Tomato___Septoria_leaf_spot/c1b84438-4e69-4366-b5be-ecb64351e836___JR_Sept.L.S 8441.JPG"
+ },
+ {
+  "archivo": "ejemplos/ejemplo_4_1.jpg",
+  "clase": "Septoriosis",
+  "origen": "Tomato___Septoria_leaf_spot/dc0b3d29-29db-41e3-b93f-3b3b55bfa021___JR_Sept.L.S 2542.JPG"
+ }
+]

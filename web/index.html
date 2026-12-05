@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Boletín técnico N.º 5 · Diagnóstico de hojas de tomate con una CNN</title>
+   <meta name="description" content="Red neuronal convolucional entrenada con PlantVillage que reconoce 4 enfermedades en hojas de tomate. Trabajo final de Introducción a la IA, Universidad Nacional de Piura.">
+   <meta name="theme-color" content="#14532d">
+   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314532d'/%3E%3Cpath d='M8 24C8 13 15 7 25 7c0 10-6 17-17 17Z' fill='%23fff'/%3E%3Cpath d='M8 24 19 13' stroke='%2314532d' stroke-width='2'/%3E%3C/svg%3E">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+   <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<!--
+THESIS: La página es un boletín técnico fitosanitario numerado: entra una muestra, sale un resultado de análisis sellado; lo informativo vive en fichas con pestaña. Rechaza la demo de IA estándar (tarjetas, gradientes, hero con métricas).
+OWN-WORLD: Offset a dos tintas: verde clorofila #14532d y negro sobre couché blanco; ocre #c8a215 solo para "poco seguro", óxido #9b3b22 solo para enfermedad. Archivo condensada para cabezas, cuerpo Archivo, cifras JetBrains Mono tabular. Filetes de 1 px, marcas de corte, sellos.
+STORY: El profesor entiende en segundos qué es, prueba una hoja, ve la probabilidad de cada clase y lo que ve conv1, y abre las fichas para verificar red, resultados, conjeturas de la PC3, licencia y proceso.
+FIRST VIEWPORT: Banda verde de cabecera con N.º de boletín y título; debajo dos columnas: "Muestra" (zona de carga con marcas de corte + grilla PV-01…PV-10) y "Resultado del análisis" (veredicto grande, sello, tabla de probabilidades).
+FORM: Boletín técnico fitosanitario, candidato 7 de 7; semilla 451dc905.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+   <a class="saltar" href="#analisis">Ir al análisis</a>
+
+   <header class="cabecera">
+      <div class="marco cabecera__fila">
+         <p class="cabecera__serie"><span>Boletín técnico N.º 5</span><span>Serie Inteligencia Artificial</span><span>Piura, diciembre de 2026</span></p>
+         <h1 class="cabecera__titulo">Diagnóstico de hojas de tomate con una red neuronal convolucional</h1>
+         <p class="cabecera__bajada">Trabajo final de Introducción a la Inteligencia Artificial, continuación de la Práctica Calificada 3.
+            La red se entrenó en Python con Keras y aquí funciona dentro de su navegador: la foto no sale de su equipo.</p>
+         <p class="cabecera__inst">Universidad Nacional de Piura · Facultad de Ingeniería Industrial · Escuela Profesional de Ingeniería Informática</p>
+      </div>
+   </header>
+
+   <main id="analisis">
+      <section class="marco analisis" aria-label="Análisis de una muestra">
+         <div class="muestra">
+            <h2 class="rotulo">Muestra</h2>
+            <label class="zona" id="zona" for="archivo">
+               <input type="file" id="archivo" accept="image/*">
+               <span class="zona__corte" aria-hidden="true"></span>
+               <img id="vista" alt="Foto de la hoja analizada" hidden>
+               <span class="zona__texto" id="zonaTexto">
+                  <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+                  <strong>Suba o arrastre la foto de una hoja</strong>
+                  <span>Una sola hoja de tomate sobre fondo liso, como en PlantVillage. En el celular puede tomarla con la cámara.</span>
+               </span>
+            </label>
+         </div>
+
+         <div class="referencia">
+            <h3 class="rotulo rotulo--menor">Muestras de referencia</h3>
+            <p class="nota">Diez fotos de PlantVillage que <b>subimos nosotros</b> para agilizar la prueba. Ninguna se usó para entrenar la red.</p>
+            <div class="galeria" id="galeria"></div>
+         </div>
+
+         <div class="resultado" id="resultado" aria-live="polite">
+            <h2 class="rotulo">Resultado del análisis</h2>
+            <p class="estado" id="estado">Cargando el modelo…</p>
+            <div class="dictamen">
+               <p class="veredicto" id="veredicto">Esperando muestra</p>
+               <p class="sello" id="sello" hidden></p>
+            </div>
+            <p class="confianza" id="confianza">Elija o suba una foto para ver el diagnóstico.</p>
+            <table class="probabilidades">
+               <caption>Probabilidad de cada clase (salida softmax de la red)</caption>
+               <thead><tr><th scope="col">Clase</th><th scope="col" class="num">Probabilidad</th></tr></thead>
+               <tbody id="barras"></tbody>
+            </table>
+            <p class="advertencia">Se entrenó con fotos de laboratorio. Con fotos de campo, varias hojas u otros cultivos la respuesta no es confiable. Es un trabajo académico, no un diagnóstico agronómico.</p>
+         </div>
+      </section>
+
+      <section class="marco capa" aria-labelledby="t-mapas">
+         <div class="capa__encabezado">
+            <h2 class="rotulo" id="t-mapas">Lo que ve la primera capa convolucional</h2>
+            <p>Los 16 mapas de características de <code>conv1</code> después de la ReLU, para la muestra actual. Unos filtros se encienden con las manchas, otros con el borde de la hoja o con las nervaduras: es el mismo cálculo que hicimos a mano en la PC3, con 16 filtros de 3×3 en lugar de uno de 2×2.</p>
+         </div>
+         <div class="mapas" id="mapas">
+            <p class="nota">Aparecerán al analizar una muestra.</p>
+         </div>
+      </section>
+
+      <section class="marco fichas" aria-label="Fichas técnicas">
+         <div class="fichas__pestanas" role="tablist" aria-label="Fichas técnicas">
+            <button role="tab" id="p-red" aria-controls="f-red" aria-selected="true"><span>Ficha 1</span>La red</button>
+            <button role="tab" id="p-resultados" aria-controls="f-resultados" aria-selected="false" tabindex="-1"><span>Ficha 2</span>Resultados</button>
+            <button role="tab" id="p-conjeturas" aria-controls="f-conjeturas" aria-selected="false" tabindex="-1"><span>Ficha 3</span>Conjeturas de la PC3</button>
+            <button role="tab" id="p-clases" aria-controls="f-clases" aria-selected="false" tabindex="-1"><span>Ficha 4</span>Enfermedades</button>
+            <button role="tab" id="p-datos" aria-controls="f-datos" aria-selected="false" tabindex="-1"><span>Ficha 5</span>Datos y licencia</button>
+            <button role="tab" id="p-proceso" aria-controls="f-proceso" aria-selected="false" tabindex="-1"><span>Ficha 6</span>Proceso y herramientas</button>
+            <button role="tab" id="p-equipo" aria-controls="f-equipo" aria-selected="false" tabindex="-1"><span>Ficha 7</span>Equipo</button>
+         </div>
+
+         <article class="ficha" role="tabpanel" id="f-red" aria-labelledby="p-red" tabindex="0">
+            <h2>Arquitectura de la red</h2>
+            <p>Una red <code>Sequential</code> de Keras, armada capa por capa como en clase. No usamos modelos preentrenados ni YOLO.</p>
+            <table class="tabla">
+               <thead><tr><th scope="col">Capa</th><th scope="col">Operación</th><th scope="col" class="num">Salida</th><th scope="col" class="num">Pesos</th></tr></thead>
+               <tbody>
+                  <tr><td>Entrada</td><td>Foto RGB reducida y dividida entre 255</td><td class="num">96×96×3</td><td class="num">0</td></tr>
+                  <tr><td>conv1</td><td>16 filtros 3×3 + ReLU</td><td class="num">96×96×16</td><td class="num">448</td></tr>
+                  <tr><td>pool1</td><td>Max pooling 2×2</td><td class="num">48×48×16</td><td class="num">0</td></tr>
+                  <tr><td>conv2</td><td>32 filtros 3×3 + ReLU</td><td class="num">48×48×32</td><td class="num">4 640</td></tr>
+                  <tr><td>pool2</td><td>Max pooling 2×2</td><td class="num">24×24×32</td><td class="num">0</td></tr>
+                  <tr><td>conv3</td><td>64 filtros 3×3 + ReLU</td><td class="num">24×24×64</td><td class="num">18 496</td></tr>
+                  <tr><td>pool3</td><td>Max pooling 2×2</td><td class="num">12×12×64</td><td class="num">0</td></tr>
+                  <tr><td>aplanado</td><td>Flatten</td><td class="num">9 216</td><td class="num">0</td></tr>
+                  <tr><td>dropout</td><td>Apaga el 40 % de las neuronas al entrenar</td><td class="num">9 216</td><td class="num">0</td></tr>
+                  <tr><td>densa</td><td>64 neuronas + ReLU</td><td class="num">64</td><td class="num">589 888</td></tr>
+                  <tr><td>salida</td><td>5 neuronas + Softmax</td><td class="num">5</td><td class="num">325</td></tr>
+               </tbody>
+               <tfoot><tr><th scope="row" colspan="3">Total de pesos</th><td class="num">613 797</td></tr></tfoot>
+            </table>
+            <p>Pérdida: entropía cruzada categórica. Optimizador: Adam (0,001). Aumento de datos (voltear, girar, mover y acercar) solo al entrenar, y <code>EarlyStopping</code> con paciencia 8 contra el sobreajuste.</p>
+         </article>
+
+         <article class="ficha" role="tabpanel" id="f-resultados" aria-labelledby="p-resultados" tabindex="0" hidden>
+            <h2>Resultados con 450 hojas que la red nunca vio</h2>
+            <dl class="cifras" id="cifras"></dl>
+            <div class="figuras">
+               <figure><img src="figuras/curvas_aprendizaje.png" alt="Curvas de pérdida y exactitud en entrenamiento y validación por época" loading="lazy"><figcaption>Curvas de aprendizaje. La validación sigue al entrenamiento: no hay sobreajuste fuerte.</figcaption></figure>
+               <figure><img src="figuras/matriz_confusion.png" alt="Matriz de confusión de las 5 clases con los datos de prueba" loading="lazy"><figcaption>Matriz de confusión. La confusión más frecuente es entre mancha bacteriana y tizón temprano.</figcaption></figure>
+            </div>
+            <h3>Precisión y exhaustividad por clase</h3>
+            <pre class="reporte" id="reporte">Cargando…</pre>
+         </article>
+
+         <article class="ficha" role="tabpanel" id="f-conjeturas" aria-labelledby="p-conjeturas" tabindex="0" hidden>
+            <h2>Las cuatro conjeturas de la Práctica Calificada 3</h2>
+            <p>En la PC3 resolvimos a mano una CNN de 10 pesos y concluimos que había aprendido la <em>posición</em> de la mancha y no su <em>forma</em>. Dejamos cuatro conjeturas; aquí las ponemos a prueba con experimentos reales.</p>
+            <div id="conjeturas"><p class="nota">Cargando resultados…</p></div>
+         </article>
+
+         <article class="ficha" role="tabpanel" id="f-clases" aria-labelledby="p-clases" tabindex="0" hidden>
+            <h2>Las cinco clases</h2>
+            <dl class="clases">
+               <div><dt>Sana</dt><dd>Hoja verde uniforme; solo se ven las nervaduras. Carpeta <code>Tomato___healthy</code>.</dd></div>
+               <div><dt>Mancha bacteriana</dt><dd><i>Xanthomonas</i> spp. Puntos oscuros pequeños, a veces con halo amarillo. <code>Tomato___Bacterial_spot</code>.</dd></div>
+               <div><dt>Tizón temprano</dt><dd><i>Alternaria solani</i>. Manchas marrones con anillos concéntricos. <code>Tomato___Early_blight</code>.</dd></div>
+               <div><dt>Tizón tardío</dt><dd><i>Phytophthora infestans</i>. Zonas grandes, oscuras, de aspecto húmedo. <code>Tomato___Late_blight</code>.</dd></div>
+               <div><dt>Septoriosis</dt><dd><i>Septoria lycopersici</i>. Muchas manchas circulares pequeñas de centro gris. <code>Tomato___Septoria_leaf_spot</code>.</dd></div>
+            </dl>
+            <p class="nota">Los nombres de carpeta están en inglés porque así los publica PlantVillage; los traducimos al español en toda la aplicación.</p>
+         </article>
+
+         <article class="ficha" role="tabpanel" id="f-datos" aria-labelledby="p-datos" tabindex="0" hidden>
+            <h2>Datos y licencia</h2>
+            <p><b>PlantVillage</b> es un conjunto abierto de 54 306 fotos de hojas sanas y enfermas de 14 cultivos (Hughes y Salathé, 2015; Mohanty, Hughes y Salathé, 2016). Usamos solo 5 carpetas de tomate y tomamos 600 fotos al azar de cada una: 3000 en total, divididas en 70 % para entrenar, 15 % para validar y 15 % para probar.</p>
+            <table class="tabla">
+               <thead><tr><th scope="col">Fuente</th><th scope="col">Qué es</th><th scope="col">Licencia</th></tr></thead>
+               <tbody>
+                  <tr><td><a href="https://github.com/spMohanty/PlantVillage-Dataset">GitHub spMohanty/PlantVillage-Dataset</a></td><td>Repositorio original de los autores; de aquí descargamos las fotos</td><td>No indica</td></tr>
+                  <tr><td><a href="https://data.mendeley.com/datasets/tywbtsjrjv/1">Mendeley Data (DOI 10.17632/tywbtsjrjv.1)</a></td><td>Publicación del conjunto, usada por TensorFlow Datasets</td><td>CC0 1.0</td></tr>
+                  <tr><td><a href="https://huggingface.co/datasets/mohanty/PlantVillage">Hugging Face mohanty/PlantVillage</a></td><td>Copia de los autores</td><td>CC BY-SA 3.0</td></tr>
+               </tbody>
+            </table>
+            <p>Respetamos la condición más exigente: citamos a los autores, indicamos los cambios (selección de 5 clases y reducción a 96×96) y no redistribuimos el conjunto; esta página solo incluye 10 fotos de ejemplo con su origen anotado.</p>
+         </article>
+
+         <article class="ficha" role="tabpanel" id="f-proceso" aria-labelledby="p-proceso" tabindex="0" hidden>
+            <h2>Proceso y herramientas</h2>
+            <ol class="proceso">
+               <li><b>Datos.</b> Descarga parcial del repositorio de PlantVillage con Git (<em>sparse checkout</em>, 152 MB). Python con PIL, NumPy y Pandas elige y reduce las fotos.</li>
+               <li><b>Entrenamiento.</b> TensorFlow y Keras (<code>Sequential</code>, <code>compile</code>, <code>fit</code>, <code>evaluate</code>), scikit-learn (<code>train_test_split</code>, <code>OneHotEncoder</code>) y Matplotlib para los gráficos.</li>
+               <li><b>Conjeturas.</b> 13 experimentos con redes propias, desde una sola convolución hasta la red completa.</li>
+               <li><b>Exportación.</b> Los scripts del profesor <code>Exp_tfjs.py</code> y <code>Fix_json.py</code> convierten el modelo a TensorFlow.js.</li>
+               <li><b>Web.</b> HTML, CSS y JavaScript con TensorFlow.js. La reducción de la foto replica la de PIL para que la web y Python den la misma respuesta.</li>
+               <li><b>Arquitectura limpia.</b> Python y JavaScript separados en capas de dominio, aplicación, infraestructura y presentación; se comunican solo por los archivos de <code>web/modelo/</code>.</li>
+               <li><b>Publicación.</b> Código en GitHub; página en Vercel, un servicio que publica sitios estáticos gratis con HTTPS y se actualiza con cada cambio del repositorio.</li>
+               <li><b>Asistencia.</b> Claude Code como asistente de programación, con la skill <em>impeccable</em> para el diseño de esta página. Las capturas del informe se tomaron con Chrome y las páginas en inglés se tradujeron con Google Traductor.</li>
+            </ol>
+            <p><a id="repo" href="https://github.com/luisfelixgs/cnn-hojas-plantvillage">Ver el código en GitHub</a></p>
+         </article>
+
+         <article class="ficha" role="tabpanel" id="f-equipo" aria-labelledby="p-equipo" tabindex="0" hidden>
+            <h2>Equipo</h2>
+            <dl class="equipo">
+               <div><dt>Curso</dt><dd>Introducción a la Inteligencia Artificial</dd></div>
+               <div><dt>Docente</dt><dd>Criollo Gonzales, Pedro A.</dd></div>
+               <div><dt>Integrantes</dt><dd>Gonzales Sandoval, Luis Felix<br>Castro Villegas, Pedro Ignacio<br>Huarache Arrieta, Walter Hugo</dd></div>
+               <div><dt>Institución</dt><dd>Universidad Nacional de Piura, Facultad de Ingeniería Industrial, Escuela Profesional de Ingeniería Informática</dd></div>
+            </dl>
+         </article>
+      </section>
+   </main>
+
+   <footer class="pie marco">
+      <p>Boletín técnico N.º 5 · Universidad Nacional de Piura, 2026 · Datos: PlantVillage (Mohanty, Hughes y Salathé, 2016).</p>
+   </footer>
+
+   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+   <script type="module" src="src/main.js"></script>
+</body>
+</html>

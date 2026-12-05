@@ -1,0 +1,32 @@
+C:\Users\Luis\tfenv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+[C1] CNN sin aumento de datos               prueba=0.878  movida=0.711  ReLU=0:  50.4%  filtros muertos:   0.0%  (203.3 s)
+[C1] CNN con aumento de datos               prueba=0.907  movida=0.891  ReLU=0:  52.2%  filtros muertos:   0.0%  (214.9 s)
+[C2] Mini: 1 filtro(s) de 2x2               prueba=0.538  movida=0.409  ReLU=0:  58.4%  filtros muertos:   0.0%  (24.7 s)
+[C2] Mini: 8 filtro(s) de 2x2               prueba=0.822  movida=0.607  ReLU=0:  41.7%  filtros muertos:   0.0%  (35.2 s)
+[C2] Mini: 32 filtro(s) de 2x2              prueba=0.860  movida=0.604  ReLU=0:  46.4%  filtros muertos:   3.1%  (45.1 s)
+[C2] Mini: 1 filtro(s) de 3x3               prueba=0.529  movida=0.344  ReLU=0:  23.8%  filtros muertos:   0.0%  (26.8 s)
+[C2] Mini: 8 filtro(s) de 3x3               prueba=0.784  movida=0.564  ReLU=0:  41.3%  filtros muertos:   0.0%  (52.1 s)
+[C2] Mini: 32 filtro(s) de 3x3              prueba=0.844  movida=0.638  ReLU=0:  48.1%  filtros muertos:   0.0%  (80.5 s)
+[C3] Mini 8x3x3 + MaxPool 2x2 + Flatten     prueba=0.784  movida=0.564  ReLU=0:  41.3%  filtros muertos:   0.0%  (38.6 s)
+[C3] Mini 8x3x3 + GlobalMaxPooling          prueba=0.424  movida=0.444  ReLU=0:  83.2%  filtros muertos:  12.5%  (46.0 s)
+[C4] Mini 8x3x3, sesgo inicial b1 = 0.0     prueba=0.784  movida=0.564  ReLU=0:  41.3%  filtros muertos:   0.0%  (53.3 s)
+[C4] Mini 8x3x3, sesgo inicial b1 = -0.5    prueba=0.722  movida=0.527  ReLU=0:  78.5%  filtros muertos:  50.0%  (49.8 s)
+[C4] Mini 8x3x3, sesgo inicial b1 = -3.0    prueba=0.200  movida=0.200  ReLU=0: 100.0%  filtros muertos: 100.0%  (51.3 s)
+
+conjetura                         experimento  parametros  exactitud_entrenamiento  exactitud_validacion  exactitud_prueba  exactitud_prueba_movida  relu_en_cero  filtros_muertos  segundos
+       C1            CNN sin aumento de datos      613797                 0.992381              0.913333          0.877778                 0.711111     50.356067            0.000     203.3
+       C1            CNN con aumento de datos      613797                 0.939524              0.931111          0.906667                 0.891111     52.215166            0.000     214.9
+       C2            Mini: 1 filtro(s) de 2x2       11063                 0.674762              0.533333          0.537778                 0.408889     58.379144            0.000      24.7
+       C2            Mini: 8 filtro(s) de 2x2       88469                 0.955238              0.822222          0.822222                 0.606667     41.732259            0.000      35.2
+       C2           Mini: 32 filtro(s) de 2x2      353861                 0.999048              0.866667          0.860000                 0.604444     46.385043            3.125      45.1
+       C2            Mini: 1 filtro(s) de 3x3       11078                 0.644762              0.462222          0.528889                 0.344444     23.768422            0.000      26.8
+       C2            Mini: 8 filtro(s) de 3x3       88589                 0.979524              0.797778          0.784444                 0.564444     41.322654            0.000      52.1
+       C2           Mini: 32 filtro(s) de 3x3      354341                 1.000000              0.837778          0.844444                 0.637778     48.070207            0.000      80.5
+       C3  Mini 8x3x3 + MaxPool 2x2 + Flatten       88589                 0.979524              0.797778          0.784444                 0.564444     41.322654            0.000      38.6
+       C3       Mini 8x3x3 + GlobalMaxPooling         269                 0.422857              0.457778          0.424444                 0.444444     83.204816           12.500      46.0
+       C4  Mini 8x3x3, sesgo inicial b1 = 0.0       88589                 0.979524              0.797778          0.784444                 0.564444     41.322654            0.000      53.3
+       C4 Mini 8x3x3, sesgo inicial b1 = -0.5       88589                 0.858571              0.691111          0.722222                 0.526667     78.494058           50.000      49.8
+       C4 Mini 8x3x3, sesgo inicial b1 = -3.0       88589                 0.200000              0.200000          0.200000                 0.200000    100.000000          100.000      51.3
+
+Tabla: resultados/conjeturas.csv   Gráficos: resultados/conjetura1..4.png

@@ -1,0 +1,12 @@
+Modelo exportado en web/modelo: 10 tensores de pesos, 2398 KB
+   conv1/bias       [16]
+   conv1/kernel     [3, 3, 3, 16]
+   conv2/bias       [32]
+   conv2/kernel     [3, 3, 16, 32]
+   conv3/bias       [64]
+   conv3/kernel     [3, 3, 32, 64]
+   densa/bias       [64]
+   densa/kernel     [9216, 64]
+   salida/bias      [5]
+   salida/kernel    [64, 5]
+10 fotos de ejemplo copiadas a web/ejemplos

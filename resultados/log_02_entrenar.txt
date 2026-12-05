@@ -1,0 +1,135 @@
+Entrenamiento (2100, 96, 96, 3)  Validación (450, 96, 96, 3)  Prueba (450, 96, 96, 3)
+Model: "cnn_hojas"
+┌─────────────────────────────────┬────────────────────────┬───────────────┐
+│ Layer (type)                    │ Output Shape           │       Param # │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv1 (Conv2D)                  │ (None, 96, 96, 16)     │           448 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ pool1 (MaxPooling2D)            │ (None, 48, 48, 16)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2 (Conv2D)                  │ (None, 48, 48, 32)     │         4,640 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ pool2 (MaxPooling2D)            │ (None, 24, 24, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv3 (Conv2D)                  │ (None, 24, 24, 64)     │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ pool3 (MaxPooling2D)            │ (None, 12, 12, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ aplanado (Flatten)              │ (None, 9216)           │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 9216)           │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ densa (Dense)                   │ (None, 64)             │       589,888 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ salida (Dense)                  │ (None, 5)              │           325 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 613,797 (2.34 MB)
+ Trainable params: 613,797 (2.34 MB)
+ Non-trainable params: 0 (0.00 B)
+C:\Users\Luis\tfenv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Entrenando el modelo ...
+Epoch 1/60
+66/66 - 12s - 178ms/step - accuracy: 0.3129 - loss: 1.5067 - val_accuracy: 0.4178 - val_loss: 1.2845
+Epoch 2/60
+66/66 - 9s - 129ms/step - accuracy: 0.5000 - loss: 1.2242 - val_accuracy: 0.5067 - val_loss: 1.2779
+Epoch 3/60
+66/66 - 10s - 146ms/step - accuracy: 0.5519 - loss: 1.1177 - val_accuracy: 0.6511 - val_loss: 0.9882
+Epoch 4/60
+66/66 - 9s - 144ms/step - accuracy: 0.6367 - loss: 0.9405 - val_accuracy: 0.6667 - val_loss: 0.8907
+Epoch 5/60
+66/66 - 15s - 222ms/step - accuracy: 0.6476 - loss: 0.9332 - val_accuracy: 0.6667 - val_loss: 0.8996
+Epoch 6/60
+66/66 - 14s - 214ms/step - accuracy: 0.6705 - loss: 0.8344 - val_accuracy: 0.6622 - val_loss: 0.8442
+Epoch 7/60
+66/66 - 6s - 93ms/step - accuracy: 0.6981 - loss: 0.7976 - val_accuracy: 0.7044 - val_loss: 0.7337
+Epoch 8/60
+66/66 - 6s - 89ms/step - accuracy: 0.7371 - loss: 0.6839 - val_accuracy: 0.6800 - val_loss: 0.7903
+Epoch 9/60
+66/66 - 6s - 88ms/step - accuracy: 0.7248 - loss: 0.7110 - val_accuracy: 0.6756 - val_loss: 0.7803
+Epoch 10/60
+66/66 - 11s - 171ms/step - accuracy: 0.7552 - loss: 0.6459 - val_accuracy: 0.8333 - val_loss: 0.4678
+Epoch 11/60
+66/66 - 11s - 168ms/step - accuracy: 0.7790 - loss: 0.5510 - val_accuracy: 0.7533 - val_loss: 0.5626
+Epoch 12/60
+66/66 - 8s - 129ms/step - accuracy: 0.8095 - loss: 0.5092 - val_accuracy: 0.8267 - val_loss: 0.4757
+Epoch 13/60
+66/66 - 6s - 87ms/step - accuracy: 0.8057 - loss: 0.5229 - val_accuracy: 0.8667 - val_loss: 0.3683
+Epoch 14/60
+66/66 - 6s - 85ms/step - accuracy: 0.8333 - loss: 0.4465 - val_accuracy: 0.8000 - val_loss: 0.5379
+Epoch 15/60
+66/66 - 5s - 82ms/step - accuracy: 0.8129 - loss: 0.4923 - val_accuracy: 0.8489 - val_loss: 0.4216
+Epoch 16/60
+66/66 - 5s - 83ms/step - accuracy: 0.8419 - loss: 0.4091 - val_accuracy: 0.7333 - val_loss: 0.5688
+Epoch 17/60
+66/66 - 5s - 83ms/step - accuracy: 0.8467 - loss: 0.3994 - val_accuracy: 0.7111 - val_loss: 0.7397
+Epoch 18/60
+66/66 - 6s - 84ms/step - accuracy: 0.8452 - loss: 0.4160 - val_accuracy: 0.7533 - val_loss: 0.6491
+Epoch 19/60
+66/66 - 6s - 84ms/step - accuracy: 0.8695 - loss: 0.3512 - val_accuracy: 0.8867 - val_loss: 0.2982
+Epoch 20/60
+66/66 - 6s - 84ms/step - accuracy: 0.8819 - loss: 0.3263 - val_accuracy: 0.8622 - val_loss: 0.3751
+Epoch 21/60
+66/66 - 6s - 85ms/step - accuracy: 0.8652 - loss: 0.3526 - val_accuracy: 0.8578 - val_loss: 0.3733
+Epoch 22/60
+66/66 - 6s - 86ms/step - accuracy: 0.8919 - loss: 0.2899 - val_accuracy: 0.6689 - val_loss: 1.0740
+Epoch 23/60
+66/66 - 6s - 88ms/step - accuracy: 0.8819 - loss: 0.3185 - val_accuracy: 0.8578 - val_loss: 0.4118
+Epoch 24/60
+66/66 - 6s - 89ms/step - accuracy: 0.9005 - loss: 0.2735 - val_accuracy: 0.8778 - val_loss: 0.3305
+Epoch 25/60
+66/66 - 17s - 260ms/step - accuracy: 0.8819 - loss: 0.3053 - val_accuracy: 0.8978 - val_loss: 0.2868
+Epoch 26/60
+66/66 - 14s - 208ms/step - accuracy: 0.8881 - loss: 0.2977 - val_accuracy: 0.9156 - val_loss: 0.2700
+Epoch 27/60
+66/66 - 10s - 155ms/step - accuracy: 0.8790 - loss: 0.3020 - val_accuracy: 0.9133 - val_loss: 0.2426
+Epoch 28/60
+66/66 - 10s - 145ms/step - accuracy: 0.9038 - loss: 0.2541 - val_accuracy: 0.8667 - val_loss: 0.4007
+Epoch 29/60
+66/66 - 12s - 178ms/step - accuracy: 0.9124 - loss: 0.2335 - val_accuracy: 0.9200 - val_loss: 0.2045
+Epoch 30/60
+66/66 - 11s - 172ms/step - accuracy: 0.9143 - loss: 0.2336 - val_accuracy: 0.9111 - val_loss: 0.2612
+Epoch 31/60
+66/66 - 11s - 172ms/step - accuracy: 0.9119 - loss: 0.2425 - val_accuracy: 0.9133 - val_loss: 0.2490
+Epoch 32/60
+66/66 - 11s - 169ms/step - accuracy: 0.9205 - loss: 0.2100 - val_accuracy: 0.8889 - val_loss: 0.3285
+Epoch 33/60
+66/66 - 10s - 154ms/step - accuracy: 0.9043 - loss: 0.2832 - val_accuracy: 0.8600 - val_loss: 0.4167
+Epoch 34/60
+66/66 - 10s - 152ms/step - accuracy: 0.9090 - loss: 0.2510 - val_accuracy: 0.8667 - val_loss: 0.4275
+Epoch 35/60
+66/66 - 11s - 169ms/step - accuracy: 0.9129 - loss: 0.2334 - val_accuracy: 0.9067 - val_loss: 0.2553
+Epoch 36/60
+66/66 - 10s - 145ms/step - accuracy: 0.9171 - loss: 0.2213 - val_accuracy: 0.9156 - val_loss: 0.2389
+Epoch 37/60
+66/66 - 7s - 110ms/step - accuracy: 0.9338 - loss: 0.1814 - val_accuracy: 0.9311 - val_loss: 0.1959
+Epoch 38/60
+66/66 - 6s - 91ms/step - accuracy: 0.9267 - loss: 0.2020 - val_accuracy: 0.9067 - val_loss: 0.3373
+Epoch 39/60
+66/66 - 5s - 83ms/step - accuracy: 0.9424 - loss: 0.1660 - val_accuracy: 0.9444 - val_loss: 0.2138
+Epoch 40/60
+66/66 - 6s - 91ms/step - accuracy: 0.9190 - loss: 0.2219 - val_accuracy: 0.9333 - val_loss: 0.2059
+Epoch 41/60
+66/66 - 6s - 88ms/step - accuracy: 0.9395 - loss: 0.1695 - val_accuracy: 0.8711 - val_loss: 0.3991
+Epoch 42/60
+66/66 - 6s - 89ms/step - accuracy: 0.9124 - loss: 0.2405 - val_accuracy: 0.8911 - val_loss: 0.3554
+Epoch 43/60
+66/66 - 6s - 88ms/step - accuracy: 0.9333 - loss: 0.1855 - val_accuracy: 0.9156 - val_loss: 0.2082
+Epoch 44/60
+66/66 - 6s - 89ms/step - accuracy: 0.9262 - loss: 0.1928 - val_accuracy: 0.8911 - val_loss: 0.2821
+Epoch 45/60
+66/66 - 10s - 151ms/step - accuracy: 0.9367 - loss: 0.1780 - val_accuracy: 0.9244 - val_loss: 0.2264
+WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. 
+Modelo entrenado.
+Prueba:               pérdida 0.2440  exactitud 0.9178
+Prueba girada/movida: pérdida 0.2772  exactitud 0.9067
+                     precisión    recall        F1   hojas
+Sana                     1.000     0.989     0.994      90
+Mancha bacteriana        0.973     0.800     0.878      90
+Tizón temprano           0.815     0.978     0.889      90
+Tizón tardío             0.920     0.889     0.904      90
+Septoriosis              0.913     0.933     0.923      90
+Exactitud (accuracy)                         0.918     450
+
+Métricas: {'epocas': 45, 'mejor_epoca': 37, 'parametros': 613797, 'perdida_prueba': 0.24397556483745575, 'exactitud_prueba': 0.9177777767181396, 'perdida_prueba_movida': 0.2772192656993866, 'exactitud_prueba_movida': 0.9066666960716248}
+Modelo guardado en modelos/modelo_hojas.keras y modelos/modelo_hojas.h5

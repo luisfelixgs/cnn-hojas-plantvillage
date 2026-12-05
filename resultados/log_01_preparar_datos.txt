@@ -1,0 +1,9 @@
+Tomato___healthy                1591 fotos disponibles
+Tomato___Bacterial_spot         2127 fotos disponibles
+Tomato___Early_blight           1000 fotos disponibles
+Tomato___Late_blight            1909 fotos disponibles
+Tomato___Septoria_leaf_spot     1771 fotos disponibles
+
+Se eligieron 600 por clase -> X(3000, 96, 96, 3), y(3000,)
+Guardado: C:\Users\Luis\OneDrive\Escritorio\TF_CNN_Hojas_PlantVillage\datos\hojas_96.npz
+Figura:   resultados/ejemplos_dataset.png

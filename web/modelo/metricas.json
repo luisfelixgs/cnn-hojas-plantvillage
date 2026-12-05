@@ -1,0 +1,9 @@
+{
+  "epocas": 45,
+  "mejor_epoca": 37,
+  "parametros": 613797,
+  "perdida_prueba": 0.24397556483745575,
+  "exactitud_prueba": 0.9177777767181396,
+  "perdida_prueba_movida": 0.2772192656993866,
+  "exactitud_prueba_movida": 0.9066666960716248
+}
